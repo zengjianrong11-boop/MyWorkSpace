@@ -37,16 +37,16 @@ class MainActivity : AppCompatActivity() {
         val profileCount = um.userProfiles.size
 
         tvStatus.text = buildString {
-            appendLine("Android ����: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
-            appendLine("�䴩�u�@�Ŷ� (FEATURE_MANAGED_USERS): $hasManagedUsers")
-            appendLine("�t�Τ��\�إ� (isProvisioningAllowed): $allowed")
-            appendLine("�ثe�Ŷ��ƶq (userProfiles): $profileCount")
-            appendLine("�� App �w�Y�޲z�� (isProfileOwnerApp): $isOwner")
+            appendLine("Android 版本: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
+            appendLine("支援工作空間 (FEATURE_MANAGED_USERS): $hasManagedUsers")
+            appendLine("系統允許建立 (isProvisioningAllowed): $allowed")
+            appendLine("目前空間數量 (userProfiles): $profileCount")
+            appendLine("本 App 已係管理員 (isProfileOwnerApp): $isOwner")
         }
 
         btnCreateWork.setOnClickListener {
             if (isOwner) {
-                Toast.makeText(this, "�w�g���\�إ�?���q�Ŷ��I", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "已經成功建立咗公司空間！", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
             try {
@@ -62,7 +62,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 startActivityForResult(intent, REQ_PROVISION)
             } catch (e: Exception) {
-                tvStatus.append("\n�ҥ~���~: ${e.javaClass.simpleName}: ${e.message}")
+                tvStatus.append("\n例外錯誤: ${e.javaClass.simpleName}: ${e.message}")
             }
         }
     }
@@ -72,11 +72,11 @@ class MainActivity : AppCompatActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQ_PROVISION) {
             val resName = when (resultCode) {
-                Activity.RESULT_OK -> "RESULT_OK (���\)"
-                Activity.RESULT_CANCELED -> "RESULT_CANCELED (�Q����/�ڵ�)"
-                else -> "�N�X $resultCode"
+                Activity.RESULT_OK -> "RESULT_OK (成功)"
+                Activity.RESULT_CANCELED -> "RESULT_CANCELED (被取消/拒絕)"
+                else -> "代碼 $resultCode"
             }
-            tvStatus.append("\n�t�Φ^�ǵ��G: $resName")
+            tvStatus.append("\n系統回傳結果: $resName")
         }
     }
 }

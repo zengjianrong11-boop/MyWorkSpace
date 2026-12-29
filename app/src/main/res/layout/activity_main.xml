@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="�ڪ����q�Ŷ� v3�]�s�s�i�^"
+        android:text="我的公司空間 v3（零廣告）"
         android:textSize="22sp"
         android:textStyle="bold"
         android:layout_marginBottom="16dp" />
@@ -18,7 +18,7 @@
         android:id="@+id/tvStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="�ˬd�t�Ϊ��A��..."
+        android:text="檢查系統狀態中..."
         android:textSize="14sp"
         android:layout_marginBottom="24dp"
         android:background="#EEEEEE"
@@ -28,7 +28,7 @@
         android:id="@+id/btnCreateWork"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="�إߤ��q�Ŷ�"
+        android:text="建立公司空間"
         android:textSize="18sp"
         android:padding="16dp" />
 </LinearLayout>

@@ -11,7 +11,7 @@ class MyAdminReceiver : DeviceAdminReceiver() {
         super.onProfileProvisioningComplete(context, intent)
         val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
         val admin = ComponentName(context, MyAdminReceiver::class.java)
-        dpm.setProfileName(admin, "���q�Ŷ�")
+        dpm.setProfileName(admin, "公司空間")
         dpm.setProfileEnabled(admin)
     }
 }
