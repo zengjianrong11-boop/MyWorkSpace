@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
 
         btnCreateWork.setOnClickListener {
             if (dpm.isProfileOwnerApp(packageName)) {
-                Toast.makeText(this, "已經成功建立咗公司空間！", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "�w�g���\�إ�?���q�Ŷ��I", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
             try {
@@ -29,10 +29,14 @@ class MainActivity : AppCompatActivity() {
                         DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
                         adminComponent
                     )
+                    putExtra(
+                        DevicePolicyManager.EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED,
+                        true
+                    )
                 }
                 startActivity(intent)
             } catch (e: Exception) {
-                Toast.makeText(this, "無法建立：${e.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "�L�k�إߡG${e.message}", Toast.LENGTH_LONG).show()
             }
         }
     }
